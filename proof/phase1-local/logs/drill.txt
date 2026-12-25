@@ -1,0 +1,40 @@
+
+== 08:27:33 before: 10 orders open at the exchange, session row:
+ in_seq | out_seq 
+--------+---------
+   9991 |    5500
+(1 row)
+
+
+== 08:27:34 SIGKILL the gateway
+ceg-gateway-1
+
+== 08:27:37 after 3s down: the exchange has trades the ledger has not seen
+exchange trades 4155, ledger fills 4151, differences 4
+
+== 08:27:38 start the gateway
+{"type":"event","level":"info","ts":1798187259280,"event":"md_connected","connects":1}
+{"type":"event","level":"info","ts":1798187259273,"event":"fix_logon_sent","last_in":10000,"next_out":5501}
+{"type":"event","level":"info","ts":1798187259274,"event":"fix_gap_detected","expected":10001,"received":10011}
+{"type":"event","level":"info","ts":1798187259274,"event":"fix_resend_requested","from":10001}
+{"type":"event","level":"info","ts":1798187259274,"event":"fix_gap_fill_sent","from":4892,"next":5503}
+{"type":"event","level":"info","ts":1798187259275,"event":"fix_gap_filled","from":10001,"to":10012,"messages":12}
+{"type":"event","level":"info","ts":1798187259277,"event":"fix_active","last_in":10014,"last_out":5504}
+
+== 08:27:42 stop new orders and let the open ones finish
+{"on":true}
+== 08:27:46 reconciliation with no grace period
+{"at":"2026-12-25T08:27:47.351Z","venueSession":"f8c120","venueTrades":4186,"ledgerFills":4186,"inFlight":0,"differences":[],"openOrders":0}
+ fills | distinct_executions | ledger_sum 
+-------+---------------------+------------
+  4186 |                4186 |     0.0000
+(1 row)
+
+  state  | count 
+---------+-------
+ expired |  1622
+ filled  |  2652
+(2 rows)
+
+{"on":false}
+DRILL PASSED: 4 missed trades recovered, 0 differences

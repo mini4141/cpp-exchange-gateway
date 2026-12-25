@@ -4,17 +4,17 @@
 {"injected": "fix-drop"}
 
 # gateway
-{"type":"event","level":"info","ts":1798186838172,"event":"md_gap","missing":5,"at":7542}
-{"type":"event","level":"info","ts":1798186843209,"event":"md_disconnected","reason":"The WebSocket stream was gracefully closed at both endpoints [boost.beast.websocket:1 at /opt/vcpkg_installed/x64-linux/include/boost/beast/websocket/impl/read.hpp:708:17 in function 'void boost::beast::websocket::stream< <template-parameter-1-1>, <anonymous> >::read_some_op< <template-pa}
-{"type":"event","level":"info","ts":1798186843715,"event":"md_connected","connects":2}
-{"type":"event","level":"info","ts":1798186848429,"event":"fix_gap_detected","expected":1682,"received":1685}
-{"type":"event","level":"info","ts":1798186848429,"event":"fix_resend_requested","from":1682}
-{"type":"event","level":"info","ts":1798186848430,"event":"fix_gap_filled","from":1682,"to":1685,"messages":4}
-{"type":"event","level":"info","ts":1798186848430,"event":"fix_active","last_in":1686,"last_out":727}
+{"type":"event","level":"info","ts":1798187105563,"event":"md_gap","missing":5,"at":32374}
+{"type":"event","level":"info","ts":1798187110495,"event":"md_disconnected","reason":"The WebSocket stream was gracefully closed at both endpoints"}
+{"type":"event","level":"info","ts":1798187111005,"event":"md_connected","connects":2}
+{"type":"event","level":"info","ts":1798187116016,"event":"fix_gap_detected","expected":7171,"received":7174}
+{"type":"event","level":"info","ts":1798187116016,"event":"fix_resend_requested","from":7171}
+{"type":"event","level":"info","ts":1798187116017,"event":"fix_gap_filled","from":7171,"to":7174,"messages":4}
+{"type":"event","level":"info","ts":1798187116017,"event":"fix_active","last_in":7175,"last_out":3695}
 
 # simulator
-{"level": "info", "ts": 1798186838111, "event": "fault_injected", "kind": "md-skip"}
-{"level": "info", "ts": 1798186838173, "event": "md_resync"}
-{"level": "info", "ts": 1798186843208, "event": "fault_injected", "kind": "md-disconnect"}
-{"level": "info", "ts": 1798186848223, "event": "fault_injected", "kind": "fix-drop"}
-{"level": "info", "ts": 1798186848430, "event": "fix_replayed", "start": 1682, "end": 1685, "messages": 4}
+{"level": "info", "ts": 1798187105508, "event": "fault_injected", "kind": "md-skip"}
+{"level": "info", "ts": 1798187105563, "event": "md_resync"}
+{"level": "info", "ts": 1798187110494, "event": "fault_injected", "kind": "md-disconnect"}
+{"level": "info", "ts": 1798187115733, "event": "fault_injected", "kind": "fix-drop"}
+{"level": "info", "ts": 1798187116017, "event": "fix_replayed", "start": 7171, "end": 7174, "messages": 4}

@@ -38,3 +38,7 @@ BM_QueueRoundTripBetweenThreads/real_time_mean          187 ns          187 ns  
 BM_QueueRoundTripBetweenThreads/real_time_median        192 ns          192 ns            3
 BM_QueueRoundTripBetweenThreads/real_time_stddev       32.3 ns         32.3 ns            3
 BM_QueueRoundTripBetweenThreads/real_time_cv          17.21 %         17.21 %             3
+== live run: tick receipt to order written, last 2 minutes, from the Prometheus histogram
+p50 73.6 us
+p99 3833.9 us
+Docker Desktop on the laptop named above, IDLE_STRATEGY=spin, same build flags. Container numbers, not exchange-grade latency.
