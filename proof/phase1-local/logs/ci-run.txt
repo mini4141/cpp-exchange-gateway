@@ -1,0 +1,27 @@
+# CI run 51755359855 on main
+commit 0b6be0a3f2dcbb6d2d8f77e1f0cb4f532a04a416
+https://github.com/mini4141/cpp-exchange-gateway/actions/runs/51755359855
+
+success  Simulator, backend, console, Terraform  2026-12-25T08:28:49Z - 2026-12-25T08:29:39Z
+success  C++ on Windows (MSVC)  2026-12-25T08:28:47Z - 2026-12-25T08:31:22Z
+success  C++ on Linux (tests, sanitizers, clang-tidy, PostgreSQL)  2026-12-25T08:28:46Z - 2026-12-25T08:31:14Z
+success  Full stack (Playwright, kill and reconcile drill)  2026-12-25T08:31:17Z - 2026-12-25T08:34:44Z
+
+# Windows (MSVC) unit tests
+-- The CXX compiler identification is MSVC 19.44.35230.0
+[       OK ] FixMessage.EncodesAnOrderThatDecodesToTheSameValues (0 ms)
+[       OK ] FixMessage.WaitsForTheRestOfAPartialFrame (0 ms)
+[       OK ] FixMessage.RejectsAChangedByte (0 ms)
+[       OK ] FixSessionTest.BecomesActiveOnlyAfterATestRequestRoundTrip (2 ms)
+[       OK ] FixSessionTest.RequestsAGapAndHandsOverEveryMissedFillOnceAndInOrder (1 ms)
+[       OK ] FixSessionTest.AnswersAResendRequestWithAGapFillInsteadOfOldOrders (1 ms)
+[       OK ] OrderState.FollowsExecutionReportsAndNeverLeavesAFinalState (0 ms)
+[       OK ] Pipeline.EveryFillReachesTheLedgerAndThePositionAgrees (16 ms)
+[       OK ] SpscQueue.KeepsOrderAcrossThreads (2 ms)
+[       OK ] SpscQueue.RefusesWhenFull (0 ms)
+[       OK ] StrategyTest.QuotesBothSidesOfTheMidOnce (0 ms)
+[       OK ] StrategyTest.StopsBuyingAtThePositionLimit (0 ms)
+[       OK ] StrategyTest.KillSwitchStopsNewOrders (0 ms)
+[       OK ] MarketDataSequence.CountsMissingMessages (0 ms)
+[       OK ] HotPath.TickToEncodedOrderDoesNotAllocate (3 ms)
+[  PASSED  ] 15 tests.

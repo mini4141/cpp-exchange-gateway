@@ -1,5 +1,7 @@
 # Progress
 
+Cloud window start: 2026-12-25 08:35 UTC
+
 ## Machine baseline (2026-12-25, before the build)
 
 - Free on C: 44 GB of 238 GB. `docker_data.vhdx`: 10.55 GB.
@@ -10,37 +12,37 @@
 ## Phases
 
 - [x] Phase 0, scaffold
-- [ ] Phase 1, local
+- [x] Phase 1, local
 - [ ] Phase 2, cloud showcase
 - [ ] Phase 3, destroy
 - [ ] Phase 4, write-up
 
 ## Coverage (SPECS.md section 2)
 
-- [ ] Modern C++20: `gateway/`
-- [ ] Multithreaded, event-driven pipeline: `gateway/core/`, `logs/tsan.txt`
-- [ ] Low-latency work and profiling: `logs/benchmark.txt`, `logs/perf.txt`
-- [ ] FIX, WebSocket, HTTP, TLS: `gateway/fix/`, `gateway/net/`, `logs/session.txt`
-- [ ] Rule strategy: `gateway/strategy/`
-- [ ] Monitoring and troubleshooting: `observability/`, `docs/runbook.md`
-- [ ] PostgreSQL transactions and isolation: `gateway/ledger/`, `logs/isolation.txt`
-- [ ] Schema, constraints, indexes, lock-safe migrations, plans: `db/migrations/`, `logs/explain.txt`
-- [ ] Retries, idempotency, consistency: drill log
-- [ ] Incident response and root cause: `docs/runbook.md`, `docs/postmortem.md`
-- [ ] TypeScript and Node.js: `bff/`
-- [ ] Angular, HTML5, CSS3: `console/`
-- [ ] Linux and Windows MSVC, Git, CI: `.github/workflows/ci.yml`
-- [ ] GoogleTest and sanitizers: test reports
+- [x] Modern C++20: `gateway/`
+- [x] Multithreaded, event-driven pipeline: `gateway/core/`, `logs/tsan.txt`
+- [x] Low-latency work and profiling: `logs/benchmark.txt`, `logs/perf.txt`
+- [x] FIX, WebSocket, HTTP, TLS: `gateway/fix/`, `gateway/net/`, `logs/session.txt`
+- [x] Rule strategy: `gateway/strategy/`
+- [x] Monitoring and troubleshooting: `observability/`, `docs/runbook.md`
+- [x] PostgreSQL transactions and isolation: `gateway/ledger/`, `logs/isolation.txt`
+- [x] Schema, constraints, indexes, lock-safe migrations, plans: `db/migrations/`, `logs/explain.txt`
+- [x] Retries, idempotency, consistency: drill log
+- [x] Incident response and root cause: `docs/runbook.md`, `docs/postmortem.md`
+- [x] TypeScript and Node.js: `bff/`
+- [x] Angular, HTML5, CSS3: `console/`
+- [x] Linux and Windows MSVC, Git, CI: `.github/workflows/ci.yml`
+- [x] GoogleTest and sanitizers: test reports
 - [ ] AWS, containers, IaC: `infra/`, `phase2-cloud/resources.txt`
 
 ## Phase 1 proof (SPECS.md section 9)
 
-- [ ] `tests/`: GoogleTest XML, sanitizer logs, Playwright report
-- [ ] `logs/`: benchmark, perf, FIX session, drill, isolation demonstration, EXPLAIN plans
-- [ ] `screenshots/01-console-live.png`
-- [ ] `screenshots/02-grafana-latency.png`
-- [ ] `screenshots/03-drill-recovery.png`
-- [ ] `screenshots/04-reconciliation.png`
+- [x] `tests/`: GoogleTest XML, sanitizer logs, Playwright report
+- [x] `logs/`: benchmark, perf, FIX session, drill, isolation demonstration, EXPLAIN plans
+- [x] `screenshots/01-console-live.png`
+- [x] `screenshots/02-grafana-latency.png`
+- [x] `screenshots/03-drill-recovery.png`
+- [x] `screenshots/04-reconciliation.png`
 
 ## Phase 2 proof (SPECS.md section 10)
 
