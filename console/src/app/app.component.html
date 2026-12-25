@@ -1,0 +1,115 @@
+<header>
+  <h1>Exchange gateway</h1>
+  <span class="status" data-testid="fix-state" [attr.data-level]="session().level">
+    <i aria-hidden="true">{{ session().icon }}</i>{{ session().label }}
+  </span>
+  @if (feed.snapshot(); as s) {
+    <span class="muted">Venue session {{ s.venueSession }}</span>
+    <span class="kill">
+      @if (error()) { <span role="alert">{{ error() }}</span> }
+      <span data-testid="trading-state">{{ s.killSwitch ? 'New orders stopped' : 'Trading' }}</span>
+      <button type="button" data-testid="kill-switch" [class.danger]="!s.killSwitch" (click)="toggleKillSwitch(!s.killSwitch)">
+        {{ s.killSwitch ? 'Resume trading' : 'Stop new orders' }}
+      </button>
+    </span>
+  }
+</header>
+
+@if (feed.snapshot(); as s) {
+  <main>
+    <section class="tiles" aria-label="Summary">
+      <div><span>Tick to order p50</span><strong>{{ s.latency.p50Us | number: '1.1-1' }} <small>µs</small></strong></div>
+      <div><span>Tick to order p99</span><strong>{{ s.latency.p99Us | number: '1.1-1' }} <small>µs</small></strong></div>
+      <div><span>Open orders</span><strong data-testid="open-orders">{{ openOrders() }}</strong></div>
+      <div><span>FIX in / out</span><strong>{{ s.fix.inSeq }} <small>/ {{ s.fix.outSeq }}</small></strong></div>
+      <div><span>FIX gaps, replayed</span><strong>{{ s.fix.gaps }} <small>/ {{ s.fix.replayed }}</small></strong></div>
+      <div><span>Market data gaps</span><strong>{{ s.marketData.gaps }}</strong></div>
+    </section>
+
+    <section class="panel">
+      <h2>Book and positions</h2>
+      <table data-testid="book">
+        <thead>
+          <tr><th>Symbol</th><th class="num">Bid qty</th><th class="num">Bid</th><th class="num">Ask</th><th class="num">Ask qty</th><th class="num">Position</th></tr>
+        </thead>
+        <tbody>
+          @for (b of s.books; track b.symbol) {
+            <tr>
+              <td>{{ b.symbol }}</td><td class="num muted">{{ b.bidQty }}</td><td class="num">{{ price(b.bid) }}</td>
+              <td class="num">{{ price(b.ask) }}</td><td class="num muted">{{ b.askQty }}</td><td class="num">{{ b.position }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Tick-to-order latency</h2>
+      <app-latency-chart [points]="feed.latency()" />
+    </section>
+
+    <section class="panel">
+      <h2>Orders</h2>
+      <div class="scroll tall">
+        <table data-testid="orders">
+          <thead><tr><th>Order</th><th>Symbol</th><th>Side</th><th class="num">Filled</th><th class="num">Price</th><th>State</th></tr></thead>
+          <tbody>
+            @for (o of feed.orders(); track o.clOrdId) {
+              <tr>
+                <td>{{ o.clOrdId }}</td><td>{{ o.symbol }}</td><td>{{ o.side }}</td>
+                <td class="num">{{ o.filled }} / {{ o.qty }}</td><td class="num">{{ o.price }}</td><td>{{ words(o.state) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Fills booked</h2>
+      <div class="scroll tall">
+        <table data-testid="fills">
+          <thead><tr><th>Time</th><th>Execution</th><th>Symbol</th><th>Side</th><th class="num">Qty</th><th class="num">Price</th></tr></thead>
+          <tbody>
+            @for (f of feed.fills(); track f['execId']) {
+              <tr>
+                <td>{{ f.ts | date: 'HH:mm:ss' }}</td><td>{{ f['execId'] }}</td><td>{{ f['symbol'] }}</td><td>{{ f['side'] }}</td>
+                <td class="num">{{ f['qty'] }}</td><td class="num">{{ f['price'] }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" data-testid="session-log">
+      <h2>Session events</h2>
+      <div class="scroll tall">
+        <table>
+          <tbody>
+            @for (e of feed.sessionEvents(); track $index) {
+              <tr><td class="muted">{{ e.ts | date: 'HH:mm:ss.SSS' }}</td><td>{{ words(e.event) }}</td><td class="muted wrap">{{ details(e) }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" data-testid="reconciliation">
+      <h2>Reconciliation</h2>
+      <p class="status" [attr.data-level]="verdict().level"><i aria-hidden="true">{{ verdict().icon }}</i>{{ verdict().label }}</p>
+      @if (feed.reconciliation(); as r) {
+        <dl>
+          <dt>Trades at the exchange</dt><dd>{{ r.venueTrades }}</dd>
+          <dt>Fills in the ledger</dt><dd>{{ r.ledgerFills }}</dd>
+          <dt>In flight</dt><dd>{{ r.inFlight }}</dd>
+          <dt>Differences</dt><dd data-testid="differences">{{ r.differences.length }}</dd>
+          <dt>Checked at</dt><dd>{{ r.at | date: 'HH:mm:ss' }}</dd>
+        </dl>
+        @for (d of r.differences.slice(0, 5); track d.exec_id) { <p class="muted">{{ d.exec_id }}: {{ words(d.kind) }}</p> }
+      }
+    </section>
+  </main>
+} @else {
+  <p class="empty">Waiting for the gateway. This page updates by itself when it connects.</p>
+}

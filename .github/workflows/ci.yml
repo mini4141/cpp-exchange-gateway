@@ -1,0 +1,106 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: C++ on Linux (tests, sanitizers, clang-tidy, PostgreSQL)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env: { OUT: ci-out }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Toolchain image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: gateway/Dockerfile
+          target: deps
+          tags: ceg-deps:dev
+          load: true
+          cache-from: type=gha,scope=deps
+          cache-to: type=gha,scope=deps,mode=max
+      - run: scripts/test-all.sh unit bench
+      - run: scripts/test-all.sh asan tsan
+      - run: scripts/test-all.sh tidy
+      - run: scripts/test-all.sh integration
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: linux-reports, path: ci-out }
+
+  windows:
+    name: C++ on Windows (MSVC)
+    runs-on: windows-2022
+    timeout-minutes: 90
+    env:
+      VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}\.vcpkg-cache
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare vcpkg
+        shell: bash
+        run: |
+          mkdir -p .vcpkg-cache
+          echo "VCPKG_ROOT=$VCPKG_INSTALLATION_ROOT" >> "$GITHUB_ENV"
+          git -C "$VCPKG_INSTALLATION_ROOT" fetch -q --depth 1 origin "$(node -p "require('./vcpkg.json')['builtin-baseline']")"
+          git -C "$VCPKG_INSTALLATION_ROOT" checkout -q FETCH_HEAD
+          cmd //c "$(cygpath -w "$VCPKG_INSTALLATION_ROOT")\\bootstrap-vcpkg.bat" -disableMetrics
+      - uses: actions/cache@v4
+        with:
+          path: .vcpkg-cache
+          key: vcpkg-windows-${{ hashFiles('vcpkg.json') }}
+      - uses: ilammy/msvc-dev-cmd@v1
+      - run: cmake --preset msvc
+      - run: cmake --build --preset msvc
+      - run: .build/msvc/ceg-tests.exe
+
+  services:
+    name: Simulator, backend, console, Terraform
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env: { OUT: ci-out }
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/test-all.sh simulator web
+      - uses: hashicorp/setup-terraform@v3
+      - run: |
+          terraform -chdir=infra fmt -check -recursive
+          terraform -chdir=infra init -backend=false -input=false
+          terraform -chdir=infra validate
+
+  e2e:
+    name: Full stack (Playwright, kill and reconcile drill)
+    needs: [linux, services]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OUT: ci-out
+      IDLE_STRATEGY: sleep
+      PIN_CPUS: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Gateway image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: gateway/Dockerfile
+          tags: ceg-gateway:dev
+          load: true
+          cache-from: type=gha,scope=deps
+      - run: |
+          sed -i '/dockerfile: gateway\/Dockerfile/d' docker-compose.yml
+          scripts/dev-up.sh
+      - run: scripts/test-all.sh e2e drill
+      - if: failure()
+        run: docker compose logs --tail 200
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: e2e-reports, path: ci-out }

@@ -1,0 +1,18 @@
+svg { display: block; width: 100%; height: auto; touch-action: none; }
+.legend { display: flex; gap: 16px; align-items: center; color: var(--text-secondary); font-size: 12px; }
+.legend button { margin-left: auto; }
+.key { display: inline-block; width: 14px; height: 2px; margin-right: 6px; vertical-align: middle; }
+.key.p50 { background: var(--series-1); }
+.key.p99 { background: var(--series-2); }
+.grid { stroke: var(--line); }
+.axis { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+.label { fill: var(--text-primary); font-size: 12px; }
+.line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.line.p50 { stroke: var(--series-1); }
+.line.p99 { stroke: var(--series-2); }
+.crosshair { stroke: var(--text-secondary); stroke-dasharray: 3 3; }
+.dot { stroke: var(--surface); stroke-width: 2; }
+.dot.p50 { fill: var(--series-1); }
+.dot.p99 { fill: var(--series-2); }
+.readout { margin: 4px 0 0; color: var(--text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+.scroll { height: 210px; }

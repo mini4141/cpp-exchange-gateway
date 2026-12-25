@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 5s
+scrape_configs:
+  # DNS discovery works for the Compose network and for the private Cloud Map names on AWS.
+  - job_name: gateway
+    dns_sd_configs:
+      - { names: [gateway, gateway.ceg.internal], type: A, port: 9100, refresh_interval: 5s }
+  - job_name: bff
+    dns_sd_configs:
+      - { names: [console, console.ceg.internal], type: A, port: 8080, refresh_interval: 5s }

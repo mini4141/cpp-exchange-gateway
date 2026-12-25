@@ -1,0 +1,84 @@
+name: ceg
+
+x-labels: &labels
+  project: cpp-exchange-gateway
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    labels: *labels
+    environment:
+      POSTGRES_USER: ceg
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run scripts/dev-up.sh}
+      POSTGRES_DB: ceg
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ceg -d ceg -h 127.0.0.1"]
+      interval: 2s
+      retries: 30
+
+  migrate:
+    image: ceg-migrate:dev
+    build: db
+    labels: *labels
+    environment:
+      DATABASE_URL: &db postgresql://ceg:${POSTGRES_PASSWORD}@postgres:5432/ceg
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  simulator:
+    image: ceg-simulator:dev
+    build: simulator
+    labels: *labels
+    environment:
+      TLS_CERT_FILE: /certs/simulator.pem
+      TLS_KEY_FILE: /certs/simulator.key
+    volumes: ["./.local/certs:/certs:ro"]
+
+  gateway:
+    image: ceg-gateway:dev
+    build: { context: ., dockerfile: gateway/Dockerfile }
+    labels: *labels
+    restart: on-failure  # not after "docker kill", so the drill decides how long it stays down
+    environment:
+      DATABASE_URL: *db
+      VENUE_HOST: simulator
+      TLS_CA_FILE: /certs/ca.pem
+      IDLE_STRATEGY: ${IDLE_STRATEGY:-spin}
+      PIN_CPUS: ${PIN_CPUS-1,2,3,4}
+    volumes: ["./.local/certs/ca.pem:/certs/ca.pem:ro"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      simulator: { condition: service_healthy }
+
+  console:
+    image: ceg-console:dev
+    build: { context: ., dockerfile: bff/Dockerfile }
+    labels: *labels
+    environment:
+      DATABASE_URL: *db
+      GATEWAY_URL: http://gateway:9100
+      VENUE_URL: https://simulator:8443
+      TLS_CA_FILE: /certs/ca.pem
+    volumes: ["./.local/certs/ca.pem:/certs/ca.pem:ro"]
+    ports: ["127.0.0.1:8088:8080"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      simulator: { condition: service_healthy }
+
+  prometheus:
+    image: ceg-prometheus:dev
+    build: { context: observability, target: prometheus }
+    labels: *labels
+
+  grafana:
+    image: ceg-grafana:dev
+    build: { context: observability, target: grafana }
+    labels: *labels
+    environment:
+      PROMETHEUS_URL: http://prometheus:9090
+    ports: ["127.0.0.1:3300:3000"]
+
+volumes:
+  postgres:
+    labels: *labels

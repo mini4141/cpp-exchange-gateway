@@ -1,0 +1,12 @@
+.git
+.local
+.build
+build
+**/node_modules
+**/dist
+**/.angular
+proof
+docs
+infra
+**/__pycache__
+.env
