@@ -26,14 +26,20 @@ class AdminServer {
   boost::asio::awaitable<void> serve(boost::asio::ip::tcp::socket socket);
   boost::asio::awaitable<void> pump();
   void drain(EventQueue& queue);
+  void record(std::string line, bool fill);
   [[nodiscard]] std::string snapshot() const;
   [[nodiscard]] std::string health() const;
 
   Context& ctx_;
   const Config& config_;
   boost::asio::io_context io_{1};
-  std::deque<std::string> recent_;    // last events, already formatted as JSON
-  std::uint64_t next_event_{0};       // number of the event after recent_.back()
+  struct Line {
+    std::uint64_t number;
+    bool fill;
+    std::string json;
+  };
+  std::deque<Line> recent_;  // replayed to a console backend that connects late
+  std::uint64_t next_event_{0};
   std::deque<LatencyHistogram::Counts> history_;  // one entry per second, for the live window
   LatencyHistogram::Counts window_{};
 };

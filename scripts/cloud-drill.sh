@@ -15,8 +15,9 @@ wait_for 20 "open orders" has_open_orders
 STARTED="$(date +%s%3N)"
 step "stop the gateway task"
 aws ecs stop-task --cluster ceg --task "$TASK" --reason drill --query 'task.lastStatus' --output text
-missing() { [ "$(report | json 'j.differences.length')" -gt 0 ]; }
-wait_for 60 "trades the ledger has not seen" missing
+# More than a booking in progress: five trades behind means the gateway is really gone.
+missing() { [ "$(report | json 'j.differences.length')" -ge 5 ]; }
+wait_for 120 "trades the ledger has not seen" missing
 step "the exchange kept trading while the gateway was away"; report | json "$summary"
 
 recovered() { curl -fsS "$CONSOLE_URL/api/events" | json "if(!j.some(e=>e.event==='fix_active'&&e.ts>$STARTED))process.exit(1)"; }

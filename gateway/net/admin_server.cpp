@@ -7,6 +7,7 @@
 #include <boost/beast/core.hpp>
 #include <boost/beast/http.hpp>
 #include <boost/beast/websocket.hpp>
+#include <algorithm>
 #include <boost/json.hpp>
 #include <chrono>
 #include <format>
@@ -50,11 +51,18 @@ void AdminServer::drain(EventQueue& queue) {
   while (queue.try_pop(event)) {
     auto line = std::format(R"({{"type":"event","level":"info","ts":{},"event":"{}",{}}})", event.at_ms,
                             event.type.data(), event.fields.data());
-    std::cout << line << '\n';
-    recent_.push_back(std::move(line));
-    ++next_event_;
-    if (recent_.size() > kRecentEvents) recent_.pop_front();
+    record(std::move(line), std::string_view(event.type.data()) == "fill_booked");
   }
+}
+
+void AdminServer::record(std::string line, bool fill) {
+  std::cout << line << '\n';
+  recent_.push_back({next_event_++, fill, std::move(line)});
+  if (recent_.size() <= kRecentEvents) return;
+  // Fills are frequent and stored in the ledger anyway, so they leave first. Otherwise they would
+  // push out the few events that explain a recovery.
+  const auto oldest_fill = std::ranges::find_if(recent_, &Line::fill);
+  recent_.erase(oldest_fill == recent_.end() ? recent_.begin() : oldest_fill);
 }
 
 asio::awaitable<void> AdminServer::pump() {
@@ -173,14 +181,15 @@ asio::awaitable<void> AdminServer::serve(tcp::socket socket) {
       ws.set_option(websocket::stream_base::timeout::suggested(beast::role_type::server));
       co_await ws.async_accept(request, use_awaitable);
       asio::steady_timer timer(io_);
-      auto cursor = next_event_ - recent_.size();
+      std::uint64_t cursor = 0;
       for (;;) {
-        cursor = std::max(cursor, next_event_ - recent_.size());
-        while (cursor < next_event_) {
-          const auto line = recent_[recent_.size() - (next_event_ - cursor)];
-          ++cursor;
+        // Searched again after every write: the buffer changes while the coroutine is suspended.
+        for (;;) {
+          const auto next = std::ranges::lower_bound(recent_, cursor, {}, &Line::number);
+          if (next == recent_.end()) break;
+          cursor = next->number + 1;
+          const auto line = next->json;
           co_await ws.async_write(asio::buffer(line), use_awaitable);
-          cursor = std::max(cursor, next_event_ - recent_.size());
         }
         const auto state = snapshot();
         co_await ws.async_write(asio::buffer(state), use_awaitable);
@@ -204,9 +213,7 @@ asio::awaitable<void> AdminServer::serve(tcp::socket socket) {
         ctx_.kill_switch = on->as_bool();
         const auto line = std::format(R"({{"type":"event","level":"warn","ts":{},"event":"kill_switch","on":{}}})",
                                       wall_ms(), on->as_bool());
-        std::cout << line << '\n';
-        recent_.push_back(line);
-        ++next_event_;
+        record(line, false);
         response.body() = std::format(R"({{"on":{}}})", on->as_bool());
       } else {
         response.result(http::status::bad_request);

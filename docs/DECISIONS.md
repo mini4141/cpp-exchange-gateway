@@ -15,3 +15,4 @@
 | 2026-12-25 | Resting orders expire at the venue after two seconds. | The FIX subset has no cancel message, and quotes must not go stale. |
 | 2026-12-25 | The load balancer admits only the deployer's address, over HTTP. | The console has a kill switch and no user accounts; a certificate would need a domain. |
 | 2026-12-25 | Prometheus and Grafana share one Fargate task. | They talk over localhost, which saves a task and a DNS name. |
+| 2026-12-25 | The gateway's event buffer drops fills before session events. | Found in the cloud drill: a console that reconnected late saw only fills and missed the recovery. |
