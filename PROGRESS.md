@@ -1,6 +1,6 @@
 # Progress
 
-Cloud window start: 2026-12-25 08:35 UTC
+Cloud window: 2026-12-25 08:35 to 09:11 UTC, 36 minutes. Verified empty afterwards.
 
 ## Machine baseline (2026-12-25, before the build)
 
@@ -14,8 +14,8 @@ Cloud window start: 2026-12-25 08:35 UTC
 - [x] Phase 0, scaffold
 - [x] Phase 1, local
 - [x] Phase 2, cloud showcase
-- [ ] Phase 3, destroy
-- [ ] Phase 4, write-up
+- [x] Phase 3, destroy
+- [x] Phase 4, write-up
 
 ## Coverage (SPECS.md section 2)
 
@@ -51,4 +51,4 @@ Cloud window start: 2026-12-25 08:35 UTC
 
 ## Phase 3 (SPECS.md section 11)
 
-- [ ] `scripts/destroy.sh`, `phase3-destroy/verify-destroyed.txt` with nothing left
+- [x] `scripts/destroy.sh`, `phase3-destroy/verify-destroyed.txt` with nothing left

@@ -93,7 +93,7 @@ The laptop runs Docker Desktop on an Intel i5-8350U; both use the same GCC 13 bu
 
 ## Cloud cost
 
-@@COST@@
+The stack was up for 36 minutes, from the first resource to the last one destroyed. The estimate from public hourly prices is about US$0.15, and under US$0.50 with rounding and data transfer. It covers four Fargate tasks with half a vCPU and 1 GiB, one `db.t4g.micro` database, one load balancer and the public addresses. There is no NAT gateway, and every resource is removed by one script and checked by another.
 
 ## How to reproduce
 

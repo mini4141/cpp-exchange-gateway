@@ -1,0 +1,30 @@
+verify-destroyed 2026-12-25T09:11:07Z
+== tagging API (informative)
+arn:aws:ecs:ap-southeast-2:<account-id>:service/ceg/simulator
+arn:aws:ecs:ap-southeast-2:<account-id>:task-definition/ceg-gateway:1
+arn:aws:ec2:ap-southeast-2:<account-id>:subnet/subnet-05bddb73b90a32ce0
+arn:aws:ec2:ap-southeast-2:<account-id>:subnet/subnet-0290148c827068fdf
+arn:aws:ecs:ap-southeast-2:<account-id>:service/ceg/console
+arn:aws:ecs:ap-southeast-2:<account-id>:task-definition/ceg-console:1
+arn:aws:ecs:ap-southeast-2:<account-id>:task-definition/ceg-simulator:1
+arn:aws:ecs:ap-southeast-2:<account-id>:service/ceg/gateway
+arn:aws:ecs:ap-southeast-2:<account-id>:service/ceg/observability
+arn:aws:ecs:ap-southeast-2:<account-id>:task-definition/ceg-observability:1
+arn:aws:ecs:ap-southeast-2:<account-id>:cluster/ceg
+arn:aws:ecs:ap-southeast-2:<account-id>:task-definition/ceg-migrate:1
+== direct checks
+ok    ECS clusters
+ok    load balancers
+ok    target groups
+ok    RDS instances
+ok    RDS snapshots
+ok    RDS automated backups
+ok    ECR repositories
+ok    secrets
+ok    log groups
+ok    Cloud Map namespaces
+ok    NAT gateways
+ok    elastic IPs
+ok    VPCs
+ok    IAM roles
+verify-destroyed: nothing billable left
