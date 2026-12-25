@@ -61,6 +61,11 @@ RestoredState Ledger::restore() {
     state.next_out_seq = reserved - kFirstReserve + 1;
     ctx_.out_reserved.store(reserved, std::memory_order_release);
 
+    // Day orders end with their venue session; one that is over will never report on them again.
+    db_.query("UPDATE orders SET state = 'expired', updated_at = now() "
+              "WHERE state IN ('pending_new', 'new', 'partially_filled') AND cl_ord_id NOT LIKE $1 || '-%'",
+              {ctx_.venue_session});
+
     const auto positions = db_.query(
         "SELECT o.instrument_id, sum(CASE o.side WHEN 'buy' THEN f.qty ELSE -f.qty END) "
         "FROM fills f JOIN orders o USING (cl_ord_id) GROUP BY 1");

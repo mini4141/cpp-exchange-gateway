@@ -7,7 +7,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-PASSIVE_FILL_CHANCE = 0.06
+PASSIVE_FILL_CHANCE = 0.02
 PARTIAL_FILL_CHANCE = 0.4
 
 

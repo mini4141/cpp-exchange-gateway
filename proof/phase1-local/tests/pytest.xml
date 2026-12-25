@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.321" timestamp="2026-12-25T08:01:30.603772+00:00" hostname="f3b88d450a59"><testcase classname="tests.test_fix" name="test_reports_made_while_the_client_is_away_are_replayed_in_order" time="0.001" /></testsuite></testsuites>
