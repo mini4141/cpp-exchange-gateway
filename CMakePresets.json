@@ -21,7 +21,7 @@
     {
       "name": "release",
       "inherits": "container",
-      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo", "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "-O3 -g -DNDEBUG -fno-omit-frame-pointer" }
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo", "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "-O3 -g1 -DNDEBUG -fno-omit-frame-pointer" }
     },
     {
       "name": "asan",

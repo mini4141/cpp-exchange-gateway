@@ -10,20 +10,20 @@ mkdir -p "$OUT/tests" "$OUT/logs" .local
 BUILD="cmake --preset \$P >/tmp/c.log 2>&1 || { tail -30 /tmp/c.log; exit 1; }; cmake --build --preset \$P"
 
 unit() {
-  scripts/cxx.sh "P=release; $BUILD && .build/release/ceg-tests --gtest_output=xml:/src/$OUT/tests/gtest-unit.xml"
+  scripts/cxx.sh "P=release; $BUILD --target ceg-tests >&2 && .build/release/ceg-tests --gtest_output=xml:/src/$OUT/tests/gtest-unit.xml"
 }
 bench() {
-  scripts/cxx.sh "P=release; $BUILD --target ceg-bench >/dev/null && { g++-13 --version | head -1; \
-    echo 'flags: -O3 -g -DNDEBUG -fno-omit-frame-pointer, in a container on a laptop'; grep -m1 'model name' /proc/cpuinfo; \
+  scripts/cxx.sh "P=release; $BUILD --target ceg-bench >&2 && { g++-13 --version | head -1; \
+    echo 'flags: -O3 -g1 -DNDEBUG -fno-omit-frame-pointer, in a container on a laptop'; grep -m1 'model name' /proc/cpuinfo; \
     .build/release/ceg-bench --benchmark_repetitions=3 --benchmark_report_aggregates_only=true 2>&1; }" > "$OUT/logs/benchmark.txt"
 }
 asan() {
-  scripts/cxx.sh "P=asan; $BUILD --target ceg-tests >/dev/null && .build/asan/ceg-tests 2>&1" > "$OUT/logs/asan.txt"
+  scripts/cxx.sh "P=asan; $BUILD --target ceg-tests >&2 && .build/asan/ceg-tests 2>&1" > "$OUT/logs/asan.txt"
 }
 tsan() {
   # ThreadSanitizer needs address randomisation off, which Docker's seccomp profile blocks.
   CXX_DOCKER_ARGS="--security-opt seccomp=unconfined" scripts/cxx.sh \
-    "P=tsan; $BUILD --target ceg-tests >/dev/null && setarch -R .build/tsan/ceg-tests --gtest_filter=-HotPath.* 2>&1" > "$OUT/logs/tsan.txt"
+    "P=tsan; $BUILD --target ceg-tests >&2 && setarch -R .build/tsan/ceg-tests 2>&1" > "$OUT/logs/tsan.txt"
 }
 tidy() {
   scripts/cxx.sh "cmake --preset release >/dev/null && find gateway bench -name '*.cpp' | \
@@ -38,7 +38,7 @@ integration() {
   local url=postgresql://postgres:test@ceg-it-postgres:5432/ceg status=1
   wait_for 30 postgres docker exec ceg-it-postgres pg_isready -h 127.0.0.1 -d ceg &&
     docker run --rm --network ceg_it -e DATABASE_URL="$url" ceg-migrate:dev &&
-    CXX_DOCKER_ARGS="--network ceg_it -e DATABASE_URL=$url" scripts/cxx.sh "P=release; $BUILD --target ceg-integration-tests >/dev/null && \
+    CXX_DOCKER_ARGS="--network ceg_it -e DATABASE_URL=$url" scripts/cxx.sh "P=release; $BUILD --target ceg-integration-tests >&2 && \
       .build/release/ceg-integration-tests --gtest_output=xml:/src/$OUT/tests/gtest-integration.xml" && status=0
   docker stop -t 1 ceg-it-postgres >/dev/null
   docker network rm ceg_it >/dev/null
@@ -67,7 +67,7 @@ for layer in "$@"; do
   else
     echo "FAIL  $layer ($((SECONDS - START)) s)"
     FAILED=1
-    tail -40 ".local/test-$layer.log" "$OUT/logs/$layer.txt" 2>/dev/null
+    tail -n 40 ".local/test-$layer.log" "$OUT/logs/$layer.txt" 2>/dev/null
   fi
 done
 exit "$FAILED"

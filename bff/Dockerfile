@@ -14,7 +14,10 @@ WORKDIR /bff
 COPY bff/package.json bff/pnpm-lock.yaml bff/pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY bff/ ./
-RUN pnpm typecheck && pnpm test && pnpm build && pnpm prune --prod
+RUN pnpm typecheck && pnpm test && pnpm build
+
+FROM bff AS bff-prod
+RUN pnpm prune --prod
 
 FROM node:22-bookworm-slim
 WORKDIR /app
@@ -22,9 +25,9 @@ ENV NODE_ENV=production STATIC_DIR=/app/public
 # The directory must exist first: ADD would create it with the file's mode.
 RUN mkdir -p /etc/ssl
 ADD --chmod=644 https://truststore.pki.rds.amazonaws.com/ap-southeast-2/ap-southeast-2-bundle.pem /etc/ssl/rds.pem
-COPY --from=bff /bff/node_modules node_modules
-COPY --from=bff /bff/dist dist
-COPY --from=bff /bff/package.json .
+COPY --from=bff-prod /bff/node_modules node_modules
+COPY --from=bff-prod /bff/dist dist
+COPY --from=bff-prod /bff/package.json .
 COPY --from=console /console/dist public
 USER node
 EXPOSE 8080

@@ -52,12 +52,19 @@ jobs:
           git -C "$VCPKG_INSTALLATION_ROOT" fetch -q --depth 1 origin "$(node -p "require('./vcpkg.json')['builtin-baseline']")"
           git -C "$VCPKG_INSTALLATION_ROOT" checkout -q FETCH_HEAD
           cmd //c "$(cygpath -w "$VCPKG_INSTALLATION_ROOT")\\bootstrap-vcpkg.bat" -disableMetrics
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
+        id: cache
         with:
           path: .vcpkg-cache
           key: vcpkg-windows-${{ hashFiles('vcpkg.json') }}
       - uses: ilammy/msvc-dev-cmd@v1
       - run: cmake --preset msvc
+      # Saved here, so a compile error later does not cost the library builds.
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: .vcpkg-cache
+          key: vcpkg-windows-${{ hashFiles('vcpkg.json') }}
       - run: cmake --build --preset msvc
       - run: .build/msvc/ceg-tests.exe
 

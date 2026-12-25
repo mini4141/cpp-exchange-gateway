@@ -57,13 +57,13 @@ std::jthread start(std::string_view name, std::optional<unsigned> cpu, Body body
     const bool pinned = ceg::pin_current_thread(cpu);
     std::cerr << std::format(R"({{"level":"info","component":"{}","message":"thread started","pinned":{}}})", name,
                              pinned)
-              << std::endl;
+              << '\n';
     try {
       body();
     } catch (const std::exception& error) {
       std::cerr << std::format(R"({{"level":"fatal","component":"{}","message":"{}"}})", name,
                              json_text(error.what()))
-                << std::endl;
+                << '\n';
       std::_Exit(4);
     }
   });
@@ -101,7 +101,7 @@ int main() {
     const auto t4 = start("market_data", config.cpu(0), [&] { market_data.run(); });
     const auto t5 = start("admin", std::nullopt, [&] { admin.run(); });
   } catch (const std::exception& error) {
-    std::cerr << std::format(R"({{"level":"fatal","component":"main","message":"{}"}})", json_text(error.what())) << std::endl;
+    std::cerr << std::format(R"({{"level":"fatal","component":"main","message":"{}"}})", json_text(error.what())) << '\n';
     return 1;
   }
   return 0;

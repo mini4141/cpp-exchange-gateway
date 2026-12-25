@@ -15,7 +15,7 @@
 
 namespace ceg {
 
-enum class FixState : int { Disconnected = 0, LogonSent = 1, Recovering = 2, Active = 3 };
+enum class FixState : std::uint8_t { Disconnected = 0, LogonSent = 1, Recovering = 2, Active = 3 };
 
 inline std::string_view to_string(FixState state) noexcept {
   switch (state) {

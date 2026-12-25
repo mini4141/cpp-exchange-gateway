@@ -1,0 +1,55 @@
+Running main() from /opt/vcpkg/buildtrees/gtest/src/v1.18.0-e6987f02b9.clean/googletest/src/gtest_main.cc
+[==========] Running 14 tests from 7 test suites.
+[----------] Global test environment set-up.
+[----------] 3 tests from FixMessage
+[ RUN      ] FixMessage.EncodesAnOrderThatDecodesToTheSameValues
+[       OK ] FixMessage.EncodesAnOrderThatDecodesToTheSameValues (0 ms)
+[ RUN      ] FixMessage.WaitsForTheRestOfAPartialFrame
+[       OK ] FixMessage.WaitsForTheRestOfAPartialFrame (0 ms)
+[ RUN      ] FixMessage.RejectsAChangedByte
+[       OK ] FixMessage.RejectsAChangedByte (0 ms)
+[----------] 3 tests from FixMessage (0 ms total)
+
+[----------] 3 tests from FixSessionTest
+[ RUN      ] FixSessionTest.BecomesActiveOnlyAfterATestRequestRoundTrip
+[       OK ] FixSessionTest.BecomesActiveOnlyAfterATestRequestRoundTrip (42 ms)
+[ RUN      ] FixSessionTest.RequestsAGapAndHandsOverEveryMissedFillOnceAndInOrder
+[       OK ] FixSessionTest.RequestsAGapAndHandsOverEveryMissedFillOnceAndInOrder (42 ms)
+[ RUN      ] FixSessionTest.AnswersAResendRequestWithAGapFillInsteadOfOldOrders
+[       OK ] FixSessionTest.AnswersAResendRequestWithAGapFillInsteadOfOldOrders (44 ms)
+[----------] 3 tests from FixSessionTest (129 ms total)
+
+[----------] 1 test from OrderState
+[ RUN      ] OrderState.FollowsExecutionReportsAndNeverLeavesAFinalState
+[       OK ] OrderState.FollowsExecutionReportsAndNeverLeavesAFinalState (0 ms)
+[----------] 1 test from OrderState (0 ms total)
+
+[----------] 1 test from Pipeline
+[ RUN      ] Pipeline.EveryFillReachesTheLedgerAndThePositionAgrees
+[       OK ] Pipeline.EveryFillReachesTheLedgerAndThePositionAgrees (439 ms)
+[----------] 1 test from Pipeline (439 ms total)
+
+[----------] 2 tests from SpscQueue
+[ RUN      ] SpscQueue.KeepsOrderAcrossThreads
+[       OK ] SpscQueue.KeepsOrderAcrossThreads (192 ms)
+[ RUN      ] SpscQueue.RefusesWhenFull
+[       OK ] SpscQueue.RefusesWhenFull (0 ms)
+[----------] 2 tests from SpscQueue (192 ms total)
+
+[----------] 3 tests from StrategyTest
+[ RUN      ] StrategyTest.QuotesBothSidesOfTheMidOnce
+[       OK ] StrategyTest.QuotesBothSidesOfTheMidOnce (0 ms)
+[ RUN      ] StrategyTest.StopsBuyingAtThePositionLimit
+[       OK ] StrategyTest.StopsBuyingAtThePositionLimit (0 ms)
+[ RUN      ] StrategyTest.KillSwitchStopsNewOrders
+[       OK ] StrategyTest.KillSwitchStopsNewOrders (0 ms)
+[----------] 3 tests from StrategyTest (0 ms total)
+
+[----------] 1 test from MarketDataSequence
+[ RUN      ] MarketDataSequence.CountsMissingMessages
+[       OK ] MarketDataSequence.CountsMissingMessages (0 ms)
+[----------] 1 test from MarketDataSequence (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 14 tests from 7 test suites ran. (763 ms total)
+[  PASSED  ] 14 tests.

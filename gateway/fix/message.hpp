@@ -60,6 +60,8 @@ inline std::optional<std::int64_t> parse_price(std::string_view text) noexcept {
 // be encoded in place and the length patched afterwards.
 class Encoder {
  public:
+  // The buffer stays uninitialised on purpose: clearing 512 bytes per order is wasted hot-path work.
+  // NOLINTNEXTLINE(cppcoreguidelines-pro-type-member-init)
   Encoder(char msg_type, std::string_view sender, std::string_view target, std::uint32_t seq,
           std::int64_t sending_ms, bool poss_dup = false) noexcept {
     raw(kBegin);

@@ -25,7 +25,7 @@ bool Client::connect() {
   socket_ = asio::ip::tcp::socket(io_);
   asio::connect(socket_, endpoints, error);
   if (error) return false;
-  socket_.set_option(asio::ip::tcp::no_delay(true), error);
+  socket_.set_option(asio::ip::tcp::no_delay(true), error);  // NOLINT(bugprone-unused-return-value): only slower
   used_ = 0;
   connected_ = true;
   start_read();
@@ -50,7 +50,7 @@ void Client::disconnect(std::string_view reason) {
 
 void Client::fatal(std::string_view reason) {
   // Crash-only: the start-up path is the only recovery path, so it is the one that gets tested.
-  std::cerr << R"({"level":"fatal","component":"fix","message":")" << reason << "\"}" << std::endl;
+  std::cerr << R"({"level":"fatal","component":"fix","message":")" << reason << "\"}\n";
   std::_Exit(3);
 }
 
