@@ -1,0 +1,113 @@
+# Deployed 2026-12-25T09:01:42Z, region ap-southeast-2
+data.aws_availability_zones.available
+aws_cloudwatch_log_group.app["console"]
+aws_cloudwatch_log_group.app["gateway"]
+aws_cloudwatch_log_group.app["migrate"]
+aws_cloudwatch_log_group.app["observability"]
+aws_cloudwatch_log_group.app["simulator"]
+aws_db_instance.main
+aws_db_subnet_group.main
+aws_ecr_repository.app["console"]
+aws_ecr_repository.app["gateway"]
+aws_ecr_repository.app["grafana"]
+aws_ecr_repository.app["migrate"]
+aws_ecr_repository.app["prometheus"]
+aws_ecr_repository.app["simulator"]
+aws_ecs_cluster.main
+aws_ecs_service.app["console"]
+aws_ecs_service.app["gateway"]
+aws_ecs_service.app["observability"]
+aws_ecs_service.app["simulator"]
+aws_ecs_task_definition.app["console"]
+aws_ecs_task_definition.app["gateway"]
+aws_ecs_task_definition.app["migrate"]
+aws_ecs_task_definition.app["observability"]
+aws_ecs_task_definition.app["simulator"]
+aws_iam_role.execution
+aws_iam_role_policy.secrets
+aws_iam_role_policy_attachment.execution
+aws_internet_gateway.main
+aws_lb.main
+aws_lb_listener.web["console"]
+aws_lb_listener.web["grafana"]
+aws_lb_target_group.web["console"]
+aws_lb_target_group.web["grafana"]
+aws_route_table.public
+aws_route_table_association.public[0]
+aws_route_table_association.public[1]
+aws_secretsmanager_secret.app
+aws_secretsmanager_secret_version.app
+aws_security_group.alb
+aws_security_group.database
+aws_security_group.tasks
+aws_service_discovery_private_dns_namespace.main
+aws_service_discovery_service.app["console"]
+aws_service_discovery_service.app["gateway"]
+aws_service_discovery_service.app["simulator"]
+aws_subnet.database[0]
+aws_subnet.database[1]
+aws_subnet.public[0]
+aws_subnet.public[1]
+aws_vpc.main
+random_password.database
+
+# ECS services
+--------------------------------------------------------------
+|                      DescribeServices                      |
++---------+----------+-----------------+----------+----------+
+| desired | launch   |      name       | running  | status   |
++---------+----------+-----------------+----------+----------+
+|  1      |  FARGATE |  gateway        |  1       |  ACTIVE  |
+|  1      |  FARGATE |  simulator      |  1       |  ACTIVE  |
+|  1      |  FARGATE |  console        |  1       |  ACTIVE  |
+|  1      |  FARGATE |  observability  |  1       |  ACTIVE  |
++---------+----------+-----------------+----------+----------+
+# RDS
+-------------------------------
+|     DescribeDBInstances     |
++------------+----------------+
+|  class     |  db.t4g.micro  |
+|  encrypted |  True          |
+|  engine    |  16.13         |
+|  id        |  ceg           |
+|  multiAZ   |  False         |
+|  public    |  False         |
+|  status    |  available     |
++------------+----------------+
+# Load balancer targets
+----------------------
+|DescribeTargetHealth|
++-----------+--------+
+|  health   | port   |
++-----------+--------+
+|  healthy  |  8080  |
++-----------+--------+
+----------------------
+|DescribeTargetHealth|
++-----------+--------+
+|  health   | port   |
++-----------+--------+
+|  healthy  |  3000  |
++-----------+--------+
+# ECR images
+2019	ceg/gateway	None
+42502824	ceg/gateway	None
+42490890	ceg/gateway	None
+42490890	ceg/gateway	None
+1909	ceg/gateway	None
+42502824	ceg/gateway	latest
+50264578	ceg/simulator	None
+1584	ceg/simulator	None
+50264578	ceg/simulator	latest
+1737	ceg/console	None
+84759963	ceg/console	None
+84759963	ceg/console	latest
+119016260	ceg/migrate	None
+1735	ceg/migrate	None
+119016260	ceg/migrate	latest
+1882	ceg/prometheus	None
+116760756	ceg/prometheus	None
+116760756	ceg/prometheus	latest
+1872	ceg/grafana	None
+132825036	ceg/grafana	None
+132825036	ceg/grafana	latest

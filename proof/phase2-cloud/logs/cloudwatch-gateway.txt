@@ -1,0 +1,60 @@
+2026-12-25T08:46:31 {"level":"info","component":"strategy","message":"thread started","pinned":false}
+2026-12-25T08:46:31 {"type":"event","level":"info","ts":1798188391589,"event":"md_connected","connects":1}
+2026-12-25T08:46:31 {"type":"event","level":"info","ts":1798188391586,"event":"fix_logon_sent","last_in":0,"next_out":1}
+2026-12-25T08:46:31 {"type":"event","level":"info","ts":1798188391588,"event":"fix_active","last_in":2,"last_out":2}
+2026-12-25T08:47:39 {"type":"event","level":"warn","ts":1798188459889,"event":"kill_switch","on":true}
+2026-12-25T08:47:45 {"type":"event","level":"warn","ts":1798188465480,"event":"kill_switch","on":false}
+2026-12-25T08:49:02 {"level":"info","component":"ledger","message":"thread started","pinned":false}
+2026-12-25T08:49:02 {"level":"info","component":"strategy","message":"thread started","pinned":false}
+2026-12-25T08:49:02 {"level":"info","component":"market_data","message":"thread started","pinned":false}
+2026-12-25T08:49:02 {"level":"info","component":"admin","message":"thread started","pinned":false}
+2026-12-25T08:49:02 {"level":"info","component":"fix","message":"thread started","pinned":false}
+2026-12-25T08:49:02 {"type":"event","level":"info","ts":1798188542476,"event":"fix_logon_sent","last_in":1915,"next_out":1501}
+2026-12-25T08:49:02 {"type":"event","level":"info","ts":1798188542477,"event":"fix_gap_detected","expected":1916,"received":1933}
+2026-12-25T08:49:02 {"type":"event","level":"info","ts":1798188542477,"event":"fix_resend_requested","from":1916}
+2026-12-25T08:49:02 {"type":"event","level":"info","ts":1798188542477,"event":"fix_gap_fill_sent","from":816,"next":1503}
+2026-12-25T08:49:02 {"type":"event","level":"info","ts":1798188542478,"event":"fix_gap_filled","from":1916,"to":1934,"messages":19}
+2026-12-25T08:49:02 {"type":"event","level":"info","ts":1798188542479,"event":"fix_active","last_in":1936,"last_out":1504}
+2026-12-25T08:49:02 {"type":"event","level":"info","ts":1798188542514,"event":"md_connected","connects":1}
+2026-12-25T08:55:32 {"level":"info","component":"ledger","message":"thread started","pinned":false}{"level":"info","component":"admin","message":"thread started","pinned":false}
+2026-12-25T08:55:32 {"level":"info","component":"market_data","message":"thread started","pinned":false}
+2026-12-25T08:55:32 {"level":"info","component":"strategy","message":"thread started","pinned":false}
+2026-12-25T08:55:32 {"level":"info","component":"fix","message":"thread started","pinned":false}
+2026-12-25T08:55:32 {"type":"event","level":"info","ts":1798188932186,"event":"md_connected","connects":1}
+2026-12-25T08:55:32 {"type":"event","level":"info","ts":1798188932183,"event":"fix_logon_sent","last_in":9091,"next_out":5001}
+2026-12-25T08:55:32 {"type":"event","level":"info","ts":1798188932184,"event":"fix_gap_detected","expected":9092,"received":9104}
+2026-12-25T08:55:32 {"type":"event","level":"info","ts":1798188932184,"event":"fix_resend_requested","from":9092}
+2026-12-25T08:55:32 {"type":"event","level":"info","ts":1798188932184,"event":"fix_gap_fill_sent","from":4531,"next":5003}
+2026-12-25T08:55:32 {"type":"event","level":"info","ts":1798188932185,"event":"fix_gap_filled","from":9092,"to":9105,"messages":14}
+2026-12-25T08:55:32 {"type":"event","level":"info","ts":1798188932185,"event":"fix_active","last_in":9107,"last_out":5004}
+2026-12-25T08:56:59 {"type":"event","level":"warn","ts":1798189019869,"event":"kill_switch","on":true}
+2026-12-25T08:57:05 {"type":"event","level":"warn","ts":1798189025482,"event":"kill_switch","on":false}
+2026-12-25T08:58:23 {"level":"info","component":"ledger","message":"thread started","pinned":false}
+2026-12-25T08:58:23 {"level":"info","component":"admin","message":"thread started","pinned":false}
+2026-12-25T08:58:23 {"level":"info","component":"market_data","message":"thread started","pinned":false}
+2026-12-25T08:58:23 {"level":"info","component":"strategy","message":"thread started","pinned":false}
+2026-12-25T08:58:23 {"level":"info","component":"fix","message":"thread started","pinned":false}
+2026-12-25T08:58:23 {"type":"event","level":"info","ts":1798189103180,"event":"md_connected","connects":1}
+2026-12-25T08:58:23 {"type":"event","level":"info","ts":1798189103176,"event":"fix_logon_sent","last_in":11366,"next_out":6501}
+2026-12-25T08:58:23 {"type":"event","level":"info","ts":1798189103177,"event":"fix_gap_detected","expected":11367,"received":11378}
+2026-12-25T08:58:23 {"type":"event","level":"info","ts":1798189103177,"event":"fix_resend_requested","from":11367}
+2026-12-25T08:58:23 {"type":"event","level":"info","ts":1798189103177,"event":"fix_gap_fill_sent","from":5965,"next":6503}
+2026-12-25T08:58:23 {"type":"event","level":"info","ts":1798189103178,"event":"fix_gap_filled","from":11367,"to":11379,"messages":13}
+2026-12-25T08:58:23 {"type":"event","level":"info","ts":1798189103179,"event":"fix_active","last_in":11381,"last_out":6504}
+2026-12-25T09:00:04 {"type":"event","level":"warn","ts":1798189204596,"event":"kill_switch","on":true}
+2026-12-25T09:00:10 {"type":"event","level":"warn","ts":1798189210624,"event":"kill_switch","on":false}
+2026-12-25T09:02:18 {"type":"event","level":"warn","ts":1798189338189,"event":"kill_switch","on":true}
+2026-12-25T09:02:23 {"type":"event","level":"warn","ts":1798189343765,"event":"kill_switch","on":false}
+2026-12-25T09:03:46 {"level":"info","component":"ledger","message":"thread started","pinned":false}
+2026-12-25T09:03:46 {"level":"info","component":"market_data","message":"thread started","pinned":false}
+2026-12-25T09:03:46 {"level":"info","component":"fix","message":"thread started","pinned":false}
+2026-12-25T09:03:46 {"level":"info","component":"strategy","message":"thread started","pinned":false}{"level":"info","component":"admin","message":"thread started","pinned":false}
+2026-12-25T09:03:46 {"type":"event","level":"info","ts":1798189426302,"event":"md_connected","connects":1}
+2026-12-25T09:03:46 {"type":"event","level":"info","ts":1798189426297,"event":"fix_logon_sent","last_in":16765,"next_out":9501}
+2026-12-25T09:03:46 {"type":"event","level":"info","ts":1798189426298,"event":"fix_gap_detected","expected":16766,"received":16777}
+2026-12-25T09:03:46 {"type":"event","level":"info","ts":1798189426298,"event":"fix_resend_requested","from":16766}
+2026-12-25T09:03:46 {"type":"event","level":"info","ts":1798189426298,"event":"fix_gap_fill_sent","from":8781,"next":9503}
+2026-12-25T09:03:46 {"type":"event","level":"info","ts":1798189426299,"event":"fix_gap_filled","from":16766,"to":16778,"messages":13}
+2026-12-25T09:03:46 {"type":"event","level":"info","ts":1798189426300,"event":"fix_active","last_in":16780,"last_out":9504}
+2026-12-25T09:04:06 {"type":"event","level":"warn","ts":1798189446863,"event":"kill_switch","on":true}
+2026-12-25T09:04:12 {"type":"event","level":"warn","ts":1798189452880,"event":"kill_switch","on":false}

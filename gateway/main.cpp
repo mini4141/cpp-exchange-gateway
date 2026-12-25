@@ -47,9 +47,9 @@ template <typename Body>
 std::jthread start(std::string_view name, std::optional<unsigned> cpu, Body body) {
   return std::jthread([name, cpu, body = std::move(body)]() mutable {
     const bool pinned = ceg::pin_current_thread(cpu);
-    std::cerr << std::format(R"({{"level":"info","component":"{}","message":"thread started","pinned":{}}})", name,
-                             pinned)
-              << '\n';
+    std::cerr << std::format(R"({{"level":"info","component":"{}","message":"thread started","pinned":{}}})"
+                             "\n",
+                             name, pinned);
     try {
       body();
     } catch (const std::exception& error) {

@@ -21,7 +21,7 @@ wait_for() {
 
 # Removes what must not be published from text on stdin.
 redact() {
-  sed -E -e 's/[0-9]{12}/<account-id>/g' \
+  sed -E -e 's/(^|[^0-9])[0-9]{12}([^0-9]|$)/\1<account-id>\2/g' \
     -e 's/(AKIA|ASIA)[A-Z0-9]{16}/<access-key>/g' \
     -e 's#(postgres(ql)?://[^:]+:)[^@]+@#\1<password>@#g' \
     -e 's#([0-9]{1,3}\.){3}[0-9]{1,3}/32#<deployer-ip>/32#g'

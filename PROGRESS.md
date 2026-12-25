@@ -13,7 +13,7 @@ Cloud window start: 2026-12-25 08:35 UTC
 
 - [x] Phase 0, scaffold
 - [x] Phase 1, local
-- [ ] Phase 2, cloud showcase
+- [x] Phase 2, cloud showcase
 - [ ] Phase 3, destroy
 - [ ] Phase 4, write-up
 
@@ -33,7 +33,7 @@ Cloud window start: 2026-12-25 08:35 UTC
 - [x] Angular, HTML5, CSS3: `console/`
 - [x] Linux and Windows MSVC, Git, CI: `.github/workflows/ci.yml`
 - [x] GoogleTest and sanitizers: test reports
-- [ ] AWS, containers, IaC: `infra/`, `phase2-cloud/resources.txt`
+- [x] AWS, containers, IaC: `infra/`, `phase2-cloud/resources.txt`
 
 ## Phase 1 proof (SPECS.md section 9)
 
@@ -46,8 +46,8 @@ Cloud window start: 2026-12-25 08:35 UTC
 
 ## Phase 2 proof (SPECS.md section 10)
 
-- [ ] `screenshots/01-cloud-console.png`, `02-cloud-grafana.png`
-- [ ] `logs/cloud-drill.txt`, `resources.txt`
+- [x] `screenshots/01-cloud-console.png`, `02-cloud-grafana.png`
+- [x] `logs/cloud-drill.txt`, `resources.txt`
 
 ## Phase 3 (SPECS.md section 11)
 

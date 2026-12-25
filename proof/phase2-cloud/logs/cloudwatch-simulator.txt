@@ -1,0 +1,22 @@
+2026-12-25T08:45:28 {"level": "info", "ts": 1798188328074, "event": "venue_started", "session": "c520b3"}
+2026-12-25T08:46:31 {"level": "info", "ts": 1798188391587, "event": "fix_logon", "client_seq": 1, "expected": 1, "our_seq": 1}
+2026-12-25T08:48:07 {"level": "info", "ts": 1798188487713, "event": "fix_disconnected", "reason": "IncompleteReadError"}
+2026-12-25T08:49:02 {"level": "info", "ts": 1798188542477, "event": "fix_logon", "client_seq": 1501, "expected": 816, "our_seq": 1933}
+2026-12-25T08:49:02 {"level": "info", "ts": 1798188542477, "event": "fix_gap_detected", "expected": 816, "received": 1501}
+2026-12-25T08:49:02 {"level": "info", "ts": 1798188542478, "event": "fix_replayed", "start": 1916, "end": 1934, "messages": 17}
+2026-12-25T08:49:02 {"level": "info", "ts": 1798188542478, "event": "fix_gap_filled", "start": 816, "next": 1503}
+2026-12-25T08:54:42 {"level": "info", "ts": 1798188882833, "event": "fix_disconnected", "reason": "IncompleteReadError"}
+2026-12-25T08:55:32 {"level": "info", "ts": 1798188932184, "event": "fix_logon", "client_seq": 5001, "expected": 4531, "our_seq": 9104}
+2026-12-25T08:55:32 {"level": "info", "ts": 1798188932184, "event": "fix_gap_detected", "expected": 4531, "received": 5001}
+2026-12-25T08:55:32 {"level": "info", "ts": 1798188932185, "event": "fix_replayed", "start": 9092, "end": 9105, "messages": 12}
+2026-12-25T08:55:32 {"level": "info", "ts": 1798188932185, "event": "fix_gap_filled", "start": 4531, "next": 5003}
+2026-12-25T08:57:26 {"level": "info", "ts": 1798189046246, "event": "fix_disconnected", "reason": "IncompleteReadError"}
+2026-12-25T08:58:23 {"level": "info", "ts": 1798189103177, "event": "fix_logon", "client_seq": 6501, "expected": 5965, "our_seq": 11378}
+2026-12-25T08:58:23 {"level": "info", "ts": 1798189103177, "event": "fix_gap_detected", "expected": 5965, "received": 6501}
+2026-12-25T08:58:23 {"level": "info", "ts": 1798189103178, "event": "fix_replayed", "start": 11367, "end": 11379, "messages": 11}
+2026-12-25T08:58:23 {"level": "info", "ts": 1798189103178, "event": "fix_gap_filled", "start": 5965, "next": 6503}
+2026-12-25T09:02:47 {"level": "info", "ts": 1798189367688, "event": "fix_disconnected", "reason": "IncompleteReadError"}
+2026-12-25T09:03:46 {"level": "info", "ts": 1798189426298, "event": "fix_logon", "client_seq": 9501, "expected": 8781, "our_seq": 16777}
+2026-12-25T09:03:46 {"level": "info", "ts": 1798189426298, "event": "fix_gap_detected", "expected": 8781, "received": 9501}
+2026-12-25T09:03:46 {"level": "info", "ts": 1798189426299, "event": "fix_replayed", "start": 16766, "end": 16778, "messages": 11}
+2026-12-25T09:03:46 {"level": "info", "ts": 1798189426299, "event": "fix_gap_filled", "start": 8781, "next": 9503}

@@ -1,0 +1,27 @@
+
+== 09:02:27 before
+exchange trades 6889, ledger fills 6888, differences 1, open orders 10
+
+== 09:02:28 stop the gateway task
+DEACTIVATING
+undefined
+undefined
+
+== 09:04:03 largest gap while the gateway was away, at 09:02:48
+exchange trades 7057, ledger fills 7050, differences 7, open orders 0
+
+== 09:04:03 recovered
+{"type":"event","level":"info","ts":1798189426302,"event":"md_connected","connects":1}
+{"type":"event","level":"info","ts":1798189426297,"event":"fix_logon_sent","last_in":16765,"next_out":9501}
+{"type":"event","level":"info","ts":1798189426298,"event":"fix_gap_detected","expected":16766,"received":16777}
+{"type":"event","level":"info","ts":1798189426298,"event":"fix_resend_requested","from":16766}
+{"type":"event","level":"info","ts":1798189426298,"event":"fix_gap_fill_sent","from":8781,"next":9503}
+{"type":"event","level":"info","ts":1798189426299,"event":"fix_gap_filled","from":16766,"to":16778,"messages":13}
+{"type":"event","level":"info","ts":1798189426300,"event":"fix_active","last_in":16780,"last_out":9504}
+
+== 09:04:04 stop new orders and let the open ones finish
+{"on":true}
+== 09:04:09 reconciliation with no grace period
+{"at":"2026-12-25T09:04:11.620Z","venueSession":"c520b3","venueTrades":7248,"ledgerFills":7248,"inFlight":0,"differences":[],"openOrders":0}
+{"on":false}
+DRILL PASSED: 0 differences

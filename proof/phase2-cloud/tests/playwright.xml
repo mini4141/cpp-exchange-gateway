@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="13.421518">
+<testsuite name="console.spec.ts" timestamp="2026-12-25T09:02:09.000Z" hostname="" tests="2" failures="0" skipped="0" time="12.738" errors="0">
+<testcase name="a new fill appears without a reload" classname="console.spec.ts" time="3.212">
+</testcase>
+<testcase name="the kill switch stops new orders within one second" classname="console.spec.ts" time="9.526">
+</testcase>
+</testsuite>
+</testsuites>

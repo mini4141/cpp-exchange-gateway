@@ -78,7 +78,7 @@ else
   } | redact > "$OUT/resources.txt"
   OUT_DIR="/repo/$OUT/tests" scripts/playwright.sh console.spec.ts
   scripts/cloud-drill.sh | tee "$OUT/logs/cloud-drill.txt"
-  CONSOLE_NAME=cloud-console GRAFANA_NAME=cloud-grafana CHART_SECONDS=60 REPORT=ignore \
+  CONSOLE_NAME=cloud-console GRAFANA_NAME=cloud-grafana CHART_SECONDS=40 REPORT=ignore \
     scripts/playwright.sh proof.capture.ts --grep "console|grafana"
   for service in gateway simulator console; do
     aws logs tail "/ecs/ceg/$service" --since 30m --format short | grep -v fill_booked | tail -60 | redact > "$OUT/logs/cloudwatch-$service.txt"
