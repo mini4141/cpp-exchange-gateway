@@ -1,0 +1,15 @@
+== READ COMMITTED: limit 100, exposure 60, two sessions each add 30 if there is room
+[A] A sees 60, room for 30: true
+[A] COMMIT
+[B] B sees 60, room for 30: true
+[B] COMMIT
+exposure afterwards: 120 (limit 100)
+
+== SERIALIZABLE: limit 100, exposure 60, two sessions each add 30 if there is room
+[B] B sees 60, room for 30: true
+[B] ERROR:  could not serialize access due to read/write dependencies among transactions
+[B] HINT:  The transaction might succeed if retried.
+[A] A sees 60, room for 30: true
+[A] COMMIT
+exposure afterwards: 90 (limit 100)
+

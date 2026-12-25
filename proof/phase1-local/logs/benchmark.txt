@@ -1,0 +1,40 @@
+g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+flags: -O3 -g1 -DNDEBUG -fno-omit-frame-pointer, in a container on a laptop
+model name	: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
+2026-12-25T08:17:37+00:00
+Running .build/release/ceg-bench
+Run on (8 X 1896 MHz CPU s)
+CPU Caches:
+  L1 Data 32 KiB (x4)
+  L1 Instruction 32 KiB (x4)
+  L2 Unified 256 KiB (x4)
+  L3 Unified 6144 KiB (x1)
+Load Average: 2.99, 4.52, 4.88
+***WARNING*** ASLR is enabled, the results may have unreproducible noise in them.
+-------------------------------------------------------------------------------------------
+Benchmark                                                 Time             CPU   Iterations
+-------------------------------------------------------------------------------------------
+BM_FixEncodeNewOrder_mean                              97.5 ns         97.1 ns            3
+BM_FixEncodeNewOrder_median                            96.4 ns         96.4 ns            3
+BM_FixEncodeNewOrder_stddev                            3.81 ns         3.70 ns            3
+BM_FixEncodeNewOrder_cv                                3.91 %          3.81 %             3
+BM_FixFrameAndDecode_mean                               339 ns          338 ns            3
+BM_FixFrameAndDecode_median                             343 ns          341 ns            3
+BM_FixFrameAndDecode_stddev                            14.9 ns         14.6 ns            3
+BM_FixFrameAndDecode_cv                                4.41 %          4.33 %             3
+BM_ParseTick_mean                                       175 ns          175 ns            3
+BM_ParseTick_median                                     173 ns          172 ns            3
+BM_ParseTick_stddev                                    7.01 ns         7.16 ns            3
+BM_ParseTick_cv                                        4.00 %          4.09 %             3
+BM_StrategyOnTick_mean                                 17.4 ns         17.4 ns            3
+BM_StrategyOnTick_median                               17.3 ns         17.3 ns            3
+BM_StrategyOnTick_stddev                              0.426 ns        0.425 ns            3
+BM_StrategyOnTick_cv                                   2.45 %          2.44 %             3
+BM_QueuePushPop_mean                                   3.24 ns         3.24 ns            3
+BM_QueuePushPop_median                                 3.27 ns         3.27 ns            3
+BM_QueuePushPop_stddev                                0.055 ns        0.055 ns            3
+BM_QueuePushPop_cv                                     1.71 %          1.71 %             3
+BM_QueueRoundTripBetweenThreads/real_time_mean          187 ns          187 ns            3
+BM_QueueRoundTripBetweenThreads/real_time_median        192 ns          192 ns            3
+BM_QueueRoundTripBetweenThreads/real_time_stddev       32.3 ns         32.3 ns            3
+BM_QueueRoundTripBetweenThreads/real_time_cv          17.21 %         17.21 %             3

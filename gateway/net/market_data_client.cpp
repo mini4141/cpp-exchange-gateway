@@ -11,6 +11,7 @@
 #include <boost/beast/ssl.hpp>
 #include <boost/beast/websocket.hpp>
 #include <boost/beast/websocket/ssl.hpp>
+#include <boost/system/system_error.hpp>
 #include <chrono>
 #include <string>
 
@@ -36,11 +37,13 @@ asio::awaitable<void> MarketDataClient::supervise() {
     std::string reason = "closed";
     try {
       co_await session();
+    } catch (const boost::system::system_error& error) {
+      reason = error.code().message();  // what() adds the source location of the Boost header
     } catch (const std::exception& error) {
       reason = error.what();
     }
     if (ctx_.md_connected.exchange(false)) {
-      publish(ctx_, ctx_.md_events, "md_disconnected", R"("reason":"{}")", reason);
+      publish(ctx_, ctx_.md_events, "md_disconnected", R"("reason":"{}")", json_text(reason));
     }
     timer.expires_after(std::chrono::milliseconds(500));
     co_await timer.async_wait(use_awaitable);

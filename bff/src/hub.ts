@@ -15,6 +15,8 @@ export class Hub {
   private readonly events: string[] = [];
   private lastEventTs = 0;
 
+  constructor(private readonly onInvalid: (message: string) => void = () => undefined) {}
+
   add(client: WebSocket): void {
     for (const message of [...this.latest.values(), ...this.events, ...this.fills]) client.send(message);
     this.clients.add(client);
@@ -67,7 +69,13 @@ export class Hub {
     socket.on('message', (data) => {
       alive();
       const message = data.toString();
-      const parsed = JSON.parse(message) as { type: string; ts: number };
+      let parsed: { type: string; ts: number };
+      try {
+        parsed = JSON.parse(message) as typeof parsed;
+      } catch {
+        this.onInvalid(message); // one bad line must not take every console down
+        return;
+      }
       if (parsed.type === 'event') {
         // After a reconnect to the same process the gateway repeats its recent events.
         if (parsed.ts <= this.lastEventTs && this.bufferFor(message).includes(message)) return;

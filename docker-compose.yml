@@ -55,6 +55,7 @@ services:
     image: ceg-console:dev
     build: { context: ., dockerfile: bff/Dockerfile }
     labels: *labels
+    restart: on-failure
     environment:
       DATABASE_URL: *db
       GATEWAY_URL: http://gateway:9100

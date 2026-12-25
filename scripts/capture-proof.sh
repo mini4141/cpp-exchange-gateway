@@ -34,9 +34,20 @@ if [ "$PHASE" = phase1-local ]; then
   docker run --rm --privileged --pid container:ceg-gateway-1 --label project=cpp-exchange-gateway ceg-deps:dev bash -c '
     PERF=$(ls /usr/lib/linux-tools-*/perf /usr/lib/linux-tools/*/perf 2>/dev/null | head -1)
     PID=$(pgrep -x ceg-gateway | head -1)
-    $PERF record -e cpu-clock -F 999 -g -p "$PID" --symfs "/proc/$PID/root" -o /tmp/perf.data -- sleep 10 2>&1 | tail -2
+    $PERF record -e cpu-clock -F 999 -g -p "$PID" -o /tmp/perf.data -- sleep 10 2>&1 | tail -2
     echo; $PERF report -i /tmp/perf.data --symfs "/proc/$PID/root" --stdio --no-children -g none --percent-limit 0.3 2>/dev/null | grep -v "^$" | head -45' \
     > "$OUT/logs/perf.txt" || echo "perf failed, see perf.txt"
+
+  echo "== live latency"
+  quantile() { docker compose exec -T prometheus wget -qO- "http://localhost:9090/api/v1/query?query=histogram_quantile($1,sum%20by%20(le)%20(increase(gateway_tick_to_order_seconds_bucket%5B2m%5D)))" | json '(Number(j.data.result[0].value[1])*1e6).toFixed(1)'; }
+  sleep 60  # the profile above slows the threads down; measure without it
+  sed -i '/^== live run/,$d' "$OUT/logs/benchmark.txt"
+  {
+    echo "== live run: tick receipt to order written, last 2 minutes, from the Prometheus histogram"
+    echo "p50 $(quantile 0.5) us"
+    echo "p99 $(quantile 0.99) us"
+    echo "Docker Desktop on the laptop named above, IDLE_STRATEGY=spin, same build flags. Container numbers, not exchange-grade latency."
+  } >> "$OUT/logs/benchmark.txt"
 
   echo "== screenshots"
   scripts/playwright.sh proof.capture.ts --grep "console|grafana"

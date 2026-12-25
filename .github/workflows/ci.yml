@@ -78,6 +78,7 @@ jobs:
       - run: scripts/test-all.sh simulator web
       - uses: hashicorp/setup-terraform@v3
       - run: |
+          scripts/make-certs.sh
           terraform -chdir=infra fmt -check -recursive
           terraform -chdir=infra init -backend=false -input=false
           terraform -chdir=infra validate

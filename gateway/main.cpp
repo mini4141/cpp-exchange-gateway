@@ -42,14 +42,6 @@ void run_strategy(ceg::Context& ctx, ceg::Strategy& strategy, bool spin) {
   }
 }
 
-// Keeps error text (libpq messages contain quotes and newlines) inside one JSON string.
-std::string json_text(std::string text) {
-  for (char& c : text) {
-    if (c == '"' || c == '\\' || static_cast<unsigned char>(c) < 0x20) c = ' ';
-  }
-  return text;
-}
-
 // Any failure on a pipeline thread ends the process; the orchestrator restarts it into recovery.
 template <typename Body>
 std::jthread start(std::string_view name, std::optional<unsigned> cpu, Body body) {
@@ -62,7 +54,7 @@ std::jthread start(std::string_view name, std::optional<unsigned> cpu, Body body
       body();
     } catch (const std::exception& error) {
       std::cerr << std::format(R"({{"level":"fatal","component":"{}","message":"{}"}})", name,
-                             json_text(error.what()))
+                             ceg::json_text(error.what()))
                 << '\n';
       std::_Exit(4);
     }
@@ -101,7 +93,7 @@ int main() {
     const auto t4 = start("market_data", config.cpu(0), [&] { market_data.run(); });
     const auto t5 = start("admin", std::nullopt, [&] { admin.run(); });
   } catch (const std::exception& error) {
-    std::cerr << std::format(R"({{"level":"fatal","component":"main","message":"{}"}})", json_text(error.what())) << '\n';
+    std::cerr << std::format(R"({{"level":"fatal","component":"main","message":"{}"}})", ceg::json_text(error.what())) << '\n';
     return 1;
   }
   return 0;

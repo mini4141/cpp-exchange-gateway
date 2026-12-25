@@ -70,6 +70,16 @@ struct Context {
   }
 };
 
+// Makes error text safe inside a JSON string: no quotes, backslashes or control characters, and
+// short enough that the event buffer never cuts the closing quote off.
+inline std::string json_text(std::string_view text) {
+  std::string out(text.substr(0, 160));
+  for (char& c : out) {
+    if (c == '"' || c == '\\' || static_cast<unsigned char>(c) < 0x20) c = ' ';
+  }
+  return out;
+}
+
 // Used on rare paths only (session changes, booked fills), never per tick.
 template <typename... Args>
 void publish(Context& ctx, EventQueue& queue, std::string_view type,

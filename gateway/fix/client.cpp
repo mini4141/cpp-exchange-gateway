@@ -43,7 +43,7 @@ void Client::send(std::string_view bytes) {
 void Client::disconnect(std::string_view reason) {
   if (!connected_) return;
   connected_ = false;
-  publish(ctx_, ctx_.fix_events, "fix_connection_closed", R"("reason":"{}")", reason);
+  publish(ctx_, ctx_.fix_events, "fix_connection_closed", R"("reason":"{}")", json_text(reason));
   boost::system::error_code ignored;
   socket_.close(ignored);  // NOLINT(bugprone-unused-return-value): closing is best effort
 }

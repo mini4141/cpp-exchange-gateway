@@ -4,7 +4,7 @@ import { Hub } from './hub.js';
 import { Store } from './store.js';
 import { Venue } from './venue.js';
 
-const hub = new Hub();
+const hub = new Hub((message) => server.log.warn({ message }, 'gateway message is not valid JSON'));
 const store = new Store(config.databaseUrl);
 
 const { server, runReconciliation } = await buildApp({
